@@ -16,6 +16,8 @@ target_include_directories(GenesisEngine
 target_link_libraries(GenesisEngine
     PUBLIC
         genesis::math
+    PRIVATE
+        spdlog::spdlog
 )
 
 target_compile_features(GenesisEngine
