@@ -2,7 +2,7 @@ BasedOnStyle: LLVM
 
 IndentWidth: 4
 TabWidth: 4
-UseTab: Never
+UseTab: ForIndentation
 ColumnLimit: 120
 NamespaceIndentation: All
 AccessModifierOffset: -4

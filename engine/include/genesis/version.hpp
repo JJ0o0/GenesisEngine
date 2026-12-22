@@ -3,6 +3,6 @@
 #include <string_view>
 
 namespace genesis {
-    [[nodiscard]]
-    std::string_view version() noexcept;
+	[[nodiscard]]
+	std::string_view version() noexcept;
 }

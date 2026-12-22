@@ -13,6 +13,11 @@ target_include_directories(GenesisEngine
         src/
 )
 
+target_link_libraries(GenesisEngine
+    PUBLIC
+        genesis::math
+)
+
 target_compile_features(GenesisEngine
     PUBLIC
         cxx_std_23
