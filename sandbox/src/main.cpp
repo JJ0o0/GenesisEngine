@@ -1,14 +1,24 @@
+#include <genesis/logging/system.hpp>
 #include <genesis/version.hpp>
-#include <genesis/math.hpp>
+
+#include <cstdlib>
 #include <print>
 
-using namespace genesis::math;
+using namespace genesis;
 
 int main() {
-	std::println("Hello, Genesis Engine v{}", genesis::version());
+	auto logging_system = logging::System::create();
 
-	Vector3 position { 3, 4, 12 };
-	std::println("Vector({}, {}, {}) magnitude is {}", position.x, position.y, position.z, position.magnitude());
+	if (!logging_system) {
+		std::println(stderr, "Failed to initialize logging system: {}", logging_system.error().message);
+		return EXIT_FAILURE;
+	}
 
-	return 0;
+	const auto core_logger = logging_system->core();
+	core_logger.info("Genesis Engine v{}", version());
+
+	const auto app_logger = logging_system->application();
+	app_logger.info("Welcome to Genesis Sandbox!");
+
+	return EXIT_SUCCESS;
 }
