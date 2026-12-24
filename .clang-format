@@ -5,7 +5,7 @@ TabWidth: 4
 UseTab: ForIndentation
 ColumnLimit: 120
 NamespaceIndentation: All
-AccessModifierOffset: -4
+IndentAccessModifiers: true
 
 BreakBeforeBraces: Attach
 SpaceBeforeParens: ControlStatements
