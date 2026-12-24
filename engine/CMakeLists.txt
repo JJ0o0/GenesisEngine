@@ -4,6 +4,7 @@ add_library(genesis::engine ALIAS GenesisEngine)
 target_sources(GenesisEngine
     PRIVATE
         "src/version.cpp"
+        "src/logging/logger.cpp"
 )
 
 target_include_directories(GenesisEngine
@@ -28,6 +29,8 @@ target_compile_features(GenesisEngine
 target_compile_definitions(GenesisEngine
     PRIVATE
         "GENESIS_ENGINE_VERSION=\"${PROJECT_VERSION}\""
+    PUBLIC
+        "GENESIS_ENABLE_DEBUG_LOGS=$<CONFIG:Debug>"
 )
 
 set_target_properties(GenesisEngine PROPERTIES CXX_EXTENSIONS OFF)
