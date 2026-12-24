@@ -5,6 +5,7 @@ target_sources(GenesisEngine
     PRIVATE
         "src/version.cpp"
         "src/logging/logger.cpp"
+        "src/logging/system.cpp"
 )
 
 target_include_directories(GenesisEngine
